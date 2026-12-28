@@ -1,0 +1,9 @@
+{
+  "profile":{"title":"数据资产的计量与估值研究——以哔哩哔哩为例","discipline":"会计学","direction":"企业数据资产","outline":["绪论","结论"],"proposal_outline":["背景","方法"]},
+  "topic":{"researchType":"案例","methods":["文档分析"],"vocabulary":{"objects":["互联网企业"],"problems":["数据资产计量"],"contexts":["公开披露"]}},
+  "topics":["计量依据","披露口径","估值假设"],
+  "topicSeed":"offline-paired-v1",
+  "references":[{"title":"受控文献样例（离线）","text":"本样例仅用于验证资料进入写作链路。研究方法需要与问题匹配。","level":"fulltext","kind":"literature"}],
+  "query":"数据资产计量与估值",
+  "totalWords":600
+}

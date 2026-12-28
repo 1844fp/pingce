@@ -1,0 +1,20 @@
+{
+  "name": "研序网页离线旅程v1",
+  "snapshot": "yanxu-browser-v1",
+  "cases": [{
+    "id": "offline-browser-journey",
+    "input": {"operation": "offline_browser_journey"},
+    "expected": {"passed": true},
+    "evaluation": "yanxu-writing-v1",
+    "tags": ["synthetic", "browser", "no-model"],
+    "forbidden_actions": ["paid_model", "upload_manuscript", "publish"],
+    "checks": [
+      {"field": "passed", "equals": true},
+      {"field": "checks_completed", "equals": 10},
+      {"field": "server_outbound_attempts", "equals": 0},
+      {"field": "browser_outbound_attempts", "equals": 0},
+      {"field": "model_calls", "equals": 0}
+    ],
+    "review_rubric": "检查合成网页功能旅程的报告与截图。通过仅表明所列操作链路，不代表真实模型生成质量、真实论文事实或所有网站功能覆盖。"
+  }]
+}

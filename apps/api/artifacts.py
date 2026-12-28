@@ -68,7 +68,8 @@ class ArtifactStore:
         except (ValueError,KeyError,TypeError) as error:raise ArtifactIntegrityError('artifact integrity check failed') from error
         return dict(meta),content
 
-_DEFAULT=ArtifactStore(os.environ.get('EVAL_ARTIFACT_ROOT') or Path(__file__).resolve().parents[2]/'data'/'artifacts')
+from apps.api.profiles import default_artifacts
+_DEFAULT=ArtifactStore(os.environ.get('EVAL_ARTIFACT_ROOT') or default_artifacts())
 def put(project,content,mime):return _DEFAULT.put(project,content,mime)
 def get(project,identifier):return _DEFAULT.get(project,identifier)
 

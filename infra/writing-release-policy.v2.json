@@ -1,0 +1,21 @@
+{
+  "version": "writing-release-policy-v2",
+  "required_stages": ["planning", "retrieval", "valuation", "drafting", "review", "revision", "delivery"],
+  "min_samples": 30,
+  "required_tests": ["unit", "integration", "writing_browser", "isolation", "regression"],
+  "target_metrics": ["answer_accuracy", "recall_at_k", "ndcg_at_k"],
+  "metrics": {
+    "completion_rate": {"direction": "higher", "min": 0.95},
+    "tool_accuracy": {"direction": "higher", "min": 0.95},
+    "recall_at_k": {"direction": "higher"},
+    "mrr": {"direction": "higher"},
+    "ndcg_at_k": {"direction": "higher"},
+    "answer_accuracy": {"direction": "higher", "min": 0.9},
+    "p95_latency_ms": {"direction": "lower", "max": 30000},
+    "token_cost_per_task": {"direction": "lower", "max": 1},
+    "adoption_rate": {"direction": "higher"},
+    "time_saving_rate": {"direction": "higher"},
+    "exception_rate": {"direction": "lower", "max": 0.01}
+  }
+}
+

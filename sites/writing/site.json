@@ -1,0 +1,1 @@
+{"profile":"writing","port":8767,"entry":"apps/web/src/entry-writing.tsx","view":"apps/web/src/Writing.tsx","build":"apps/web/dist-writing","database":"instances/writing/evaluation.db","artifacts":"instances/writing/data/artifacts"}

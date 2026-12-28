@@ -1,0 +1,12 @@
+{
+  "run_id": "two-chapter-demo-B",
+  "version": "offline-example-v1",
+  "scheme": "B",
+  "session_id": "22222222222222222222222222222222",
+  "evidence_mode": "synthetic",
+  "chapters": ["估值方法", "案例测算"],
+  "revision_rounds": 2,
+  "starts_at": "2026-11-28T09:00:00+08:00",
+  "deadline": "2026-11-28T17:00:00+08:00",
+  "budget_cny_fen": 0
+}

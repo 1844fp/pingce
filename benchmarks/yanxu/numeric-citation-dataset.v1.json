@@ -1,0 +1,62 @@
+{
+  "name": "写作回归·未清理内部编号与合法引文",
+  "snapshot": "synthetic-numeric-citations-v1",
+  "cases": [
+    {
+      "id": "orphan-132",
+      "evaluation": "yanxu-writing-v1",
+      "input": {
+        "source_ids": [
+          "demo:A"
+        ],
+        "evidence_mode": "synthetic",
+        "needs_review": false
+      },
+      "expected": {
+        "citation_map": {
+          "1": "demo:A"
+        },
+        "required_labels": [
+          "1"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "numeric-citation-mapping-v1"
+        }
+      ],
+      "tags": [
+        "synthetic",
+        "numeric-citation"
+      ]
+    },
+    {
+      "id": "mapped-132",
+      "evaluation": "yanxu-writing-v1",
+      "input": {
+        "source_ids": [
+          "demo:A"
+        ],
+        "evidence_mode": "synthetic",
+        "needs_review": false
+      },
+      "expected": {
+        "citation_map": {
+          "132": "demo:A"
+        },
+        "required_labels": [
+          "132"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "numeric-citation-mapping-v1"
+        }
+      ],
+      "tags": [
+        "synthetic",
+        "numeric-citation"
+      ]
+    }
+  ]
+}

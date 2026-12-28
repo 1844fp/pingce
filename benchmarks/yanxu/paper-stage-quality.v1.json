@@ -1,0 +1,46 @@
+{
+  "version": "paper-stage-quality-v1",
+  "evidence_mode": "synthetic",
+  "topic": "数据资产的计量与估值研究——以哔哩哔哩为例",
+  "source": {
+    "id": "fixture-ledger",
+    "page": 2,
+    "quote": "示例年度一和年度二各产生净收益110万元和121万元，折现率为10%。",
+    "flows": [
+      "110",
+      "121"
+    ],
+    "rate": "0.10"
+  },
+  "stages": {
+    "plan": {
+      "scope": "数据资产估值",
+      "unit": "万元"
+    },
+    "retrieval": {
+      "doc": "fixture-ledger",
+      "page": 2
+    },
+    "valuation": {
+      "unit": "万元",
+      "present_value": "200"
+    },
+    "draft": {
+      "quote": "示例年度一和年度二各产生净收益110万元和121万元，折现率为10%。",
+      "page": 2
+    },
+    "review": {
+      "issue": "单位错置",
+      "location": "表1"
+    },
+    "revision": {
+      "issue": "单位错置",
+      "corrected_unit": "万元"
+    },
+    "delivery": {
+      "body_unit": "万元",
+      "table_unit": "万元",
+      "reference_id": "fixture-ledger"
+    }
+  }
+}

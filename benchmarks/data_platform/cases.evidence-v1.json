@@ -1,0 +1,99 @@
+{
+  "name": "FinAgent 公开年报、混合检索与多页报告 v1",
+  "snapshot": "synthetic-datahub-evidence-v1",
+  "cases": [
+    {
+      "id": "annual_disclosure",
+      "input": {
+        "operation": "annual_disclosure"
+      },
+      "expected": {
+        "ticker": "MSFT",
+        "data_kind": "public_disclosure",
+        "currency": "USD",
+        "year": 2025,
+        "amounts": [
+          "281724000000.00",
+          "128528000000.00",
+          "101832000000.00"
+        ],
+        "reported": [
+          "281724",
+          "128528",
+          "101832"
+        ],
+        "reported_units": [
+          "million",
+          "million",
+          "million"
+        ],
+        "source_bound": true,
+        "predicted_years": [
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "training_windows_valid": true,
+        "future_rejected": 422,
+        "corruption_status": 503,
+        "corruption_code": "503"
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "hybrid_retrieval",
+      "input": {
+        "operation": "hybrid_retrieval"
+      },
+      "expected": {
+        "docx": {
+          "matches": 1,
+          "method": "bm25_semantic_rrf",
+          "both_ranks": true,
+          "citation_valid": true,
+          "locator_matches": true,
+          "excerpt_matches": true,
+          "source_matches": true,
+          "revision_matches": true,
+          "early_empty": true,
+          "wrong_version_empty": true
+        },
+        "pdf": {
+          "matches": 1,
+          "method": "bm25_semantic_rrf",
+          "both_ranks": true,
+          "citation_valid": true,
+          "locator_matches": true,
+          "excerpt_matches": true,
+          "source_matches": true,
+          "revision_matches": true,
+          "early_empty": true,
+          "wrong_version_empty": true
+        },
+        "foreign_source_codes": [
+          404,
+          404
+        ],
+        "foreign_empty": true
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "long_reports",
+      "input": {
+        "operation": "long_reports"
+      },
+      "expected": {
+        "pdf_multipage": true,
+        "pdf_same_page": 24,
+        "docx_same_section": 24,
+        "xlsx_same_row": 24
+      },
+      "evaluation": "data-platform-http-v1"
+    }
+  ]
+}

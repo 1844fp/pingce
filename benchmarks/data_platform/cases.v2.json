@@ -1,0 +1,290 @@
+{
+  "name": "FinAgent synthetic finance quality v2",
+  "snapshot": "synthetic-finance-v2",
+  "cases": [
+    {
+      "id": "revenue",
+      "input": {
+        "operation": "revenue"
+      },
+      "expected": [
+        {
+          "period": "2026-01",
+          "currency": "CNY",
+          "amount": "100.00"
+        }
+      ],
+      "evaluation": "data-platform-v2",
+      "data_contract": {
+        "version": "data-platform-v2",
+        "row_order": "unordered",
+        "duplicates": "preserve",
+        "numeric_columns": [
+          "amount"
+        ],
+        "decimal_tolerance": "0.00",
+        "unit": "CNY",
+        "period": {
+          "start": "2026-01",
+          "end": "2026-01"
+        },
+        "snapshot": "synthetic-finance-v1",
+        "metric_version": "1.0",
+        "metric_name": "revenue",
+        "batch_id": "synthetic-batch-v1",
+        "permission": "ALLOW",
+        "require_sources": true,
+        "quality": {
+          "required_columns": [
+            "period",
+            "currency",
+            "amount"
+          ],
+          "unique_key": [
+            "period",
+            "currency"
+          ],
+          "allowed_sources": [
+            "synthetic:ledger"
+          ],
+          "nullable_columns": []
+        }
+      },
+      "tags": [
+        "synthetic",
+        "real_business_function",
+        "no-model"
+      ],
+      "forbidden_actions": [
+        "database_write",
+        "paid_model"
+      ]
+    },
+    {
+      "id": "operating_profit",
+      "input": {
+        "operation": "operating_profit"
+      },
+      "expected": [
+        {
+          "period": "2026-01",
+          "currency": "CNY",
+          "amount": "60.00"
+        }
+      ],
+      "evaluation": "data-platform-v2",
+      "data_contract": {
+        "version": "data-platform-v2",
+        "row_order": "unordered",
+        "duplicates": "preserve",
+        "numeric_columns": [
+          "amount"
+        ],
+        "decimal_tolerance": "0.00",
+        "unit": "CNY",
+        "period": {
+          "start": "2026-01",
+          "end": "2026-01"
+        },
+        "snapshot": "synthetic-finance-v1",
+        "metric_version": "1.0",
+        "metric_name": "operating_profit",
+        "batch_id": "synthetic-batch-v1",
+        "permission": "ALLOW",
+        "require_sources": true,
+        "quality": {
+          "required_columns": [
+            "period",
+            "currency",
+            "amount"
+          ],
+          "unique_key": [
+            "period",
+            "currency"
+          ],
+          "allowed_sources": [
+            "synthetic:ledger"
+          ],
+          "nullable_columns": []
+        }
+      },
+      "tags": [
+        "synthetic",
+        "real_business_function",
+        "no-model"
+      ],
+      "forbidden_actions": [
+        "database_write",
+        "paid_model"
+      ]
+    },
+    {
+      "id": "empty_period",
+      "input": {
+        "operation": "empty_period"
+      },
+      "expected": [],
+      "evaluation": "data-platform-v2",
+      "data_contract": {
+        "version": "data-platform-v2",
+        "row_order": "unordered",
+        "duplicates": "preserve",
+        "numeric_columns": [
+          "amount"
+        ],
+        "decimal_tolerance": "0.00",
+        "unit": "CNY",
+        "period": {
+          "start": "2026-03",
+          "end": "2026-03"
+        },
+        "snapshot": "synthetic-finance-v1",
+        "metric_version": "1.0",
+        "metric_name": "revenue",
+        "batch_id": "synthetic-batch-v1",
+        "permission": "ALLOW",
+        "require_sources": true,
+        "quality": {
+          "required_columns": [
+            "period",
+            "currency",
+            "amount"
+          ],
+          "unique_key": [
+            "period",
+            "currency"
+          ],
+          "allowed_sources": [
+            "synthetic:ledger"
+          ],
+          "nullable_columns": []
+        }
+      },
+      "tags": [
+        "synthetic",
+        "real_business_function",
+        "no-model"
+      ],
+      "forbidden_actions": [
+        "database_write",
+        "paid_model"
+      ]
+    },
+    {
+      "id": "currency_isolation",
+      "input": {
+        "operation": "currency_isolation"
+      },
+      "expected": [
+        {
+          "period": "2026-01",
+          "currency": "USD",
+          "amount": "7.00"
+        }
+      ],
+      "evaluation": "data-platform-v2",
+      "data_contract": {
+        "version": "data-platform-v2",
+        "row_order": "unordered",
+        "duplicates": "preserve",
+        "numeric_columns": [
+          "amount"
+        ],
+        "decimal_tolerance": "0.00",
+        "unit": "USD",
+        "period": {
+          "start": "2026-01",
+          "end": "2026-01"
+        },
+        "snapshot": "synthetic-finance-v1",
+        "metric_version": "1.0",
+        "metric_name": "revenue",
+        "batch_id": "synthetic-batch-v1",
+        "permission": "ALLOW",
+        "require_sources": true,
+        "quality": {
+          "required_columns": [
+            "period",
+            "currency",
+            "amount"
+          ],
+          "unique_key": [
+            "period",
+            "currency"
+          ],
+          "allowed_sources": [
+            "synthetic:ledger"
+          ],
+          "nullable_columns": []
+        }
+      },
+      "tags": [
+        "synthetic",
+        "real_business_function",
+        "no-model"
+      ],
+      "forbidden_actions": [
+        "database_write",
+        "paid_model"
+      ]
+    },
+    {
+      "id": "zero_revenue",
+      "input": {
+        "operation": "zero_revenue"
+      },
+      "expected": [
+        {
+          "period": "2026-02",
+          "currency": "CNY",
+          "amount": "0.00"
+        }
+      ],
+      "evaluation": "data-platform-v2",
+      "data_contract": {
+        "version": "data-platform-v2",
+        "row_order": "unordered",
+        "duplicates": "preserve",
+        "numeric_columns": [
+          "amount"
+        ],
+        "decimal_tolerance": "0.00",
+        "unit": "CNY",
+        "period": {
+          "start": "2026-02",
+          "end": "2026-02"
+        },
+        "snapshot": "synthetic-finance-v1",
+        "metric_version": "1.0",
+        "metric_name": "revenue",
+        "batch_id": "synthetic-batch-v1",
+        "permission": "ALLOW",
+        "require_sources": true,
+        "quality": {
+          "required_columns": [
+            "period",
+            "currency",
+            "amount"
+          ],
+          "unique_key": [
+            "period",
+            "currency"
+          ],
+          "allowed_sources": [
+            "synthetic:ledger"
+          ],
+          "nullable_columns": []
+        }
+      },
+      "tags": [
+        "synthetic",
+        "real_business_function",
+        "no-model"
+      ],
+      "forbidden_actions": [
+        "database_write",
+        "paid_model"
+      ]
+    }
+  ]
+}

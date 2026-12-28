@@ -39,11 +39,27 @@ def write_report(report,destination,root=ROOT):
  if not destination.is_relative_to(root):raise ValueError("report must stay within project root")
  destination.parent.mkdir(parents=True,exist_ok=True)
  destination.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+
+def inspect_data():
+ checks=[]
+ try:
+  sys.path.insert(0,str(ROOT))
+  from integrations.data_platform.adapter import get_manifest
+  manifest=get_manifest()
+  checks.append(dict(name='data:source-and-dependencies',status='PASS',detail='frozen files='+str(len(manifest['files']))+' SQLAlchemy='+manifest['dependencies']['sqlalchemy']))
+  checks.append(dict(name='data:template',status='PASS' if (ROOT/'benchmarks/data_platform/cases.v1.json').is_file() else 'FAIL',detail='five synthetic finance cases'))
+ except Exception as exc:checks.append(dict(name='data:source-and-dependencies',status='FAIL',detail=type(exc).__name__))
+ return dict(schema_version='local-data-doctor-v1',status='PASS' if all(c['status']=='PASS' for c in checks) else 'FAIL',checks=checks,
+             scope='source/dependency readability only; no business app import, database, network or model',api_health='NOT_CHECKED')
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument("--report",type=Path)
+ p.add_argument('--service',choices=['writing','data','all'],default='writing')
  args=p.parse_args()
  if args.report and not args.report.resolve().is_relative_to(ROOT.resolve()):p.error("report must stay within project root")
- result=inspect()
+ result=inspect_data() if args.service=='data' else inspect()
+ if args.service=='all':
+  data=inspect_data();result['data_platform']=data
+  if data['status']!='PASS':result['status']='FAIL'
  if args.report:write_report(result,args.report)
  print(json.dumps(result,ensure_ascii=False,indent=2))
  return 0 if result["status"]=="PASS" else 1

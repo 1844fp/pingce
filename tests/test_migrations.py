@@ -6,12 +6,18 @@ from apps.api.migrations import migrate,DIRECTORY,EXPECTED
 def test_new_and_legacy_adoption_preserves_data(tmp_path):
     db=sqlite3.connect(tmp_path/'database.db')
     try:
-        assert migrate(db)==2
+        assert migrate(db)==7
         db.execute("INSERT INTO resources VALUES('existing','p','dataset','name','{}',1)");db.commit()
-        assert migrate(db)==2
+        assert migrate(db)==7
+        db.execute('DROP TABLE agentops_queue')
         db.execute('DROP TABLE audit_events')
+        db.execute('DROP TABLE gateway_events')
+        db.execute('DROP TABLE gateway_sessions')
+        db.execute('DROP TABLE instance_identity')
+        db.execute('DROP TABLE preparations')
+        db.execute('DROP TABLE review_rubrics')
         db.execute('DROP TABLE schema_migrations');db.commit()
-        assert migrate(db)==2
+        assert migrate(db)==7
         assert db.execute('SELECT id FROM resources').fetchone()[0]=='existing'
     finally:db.close()
 

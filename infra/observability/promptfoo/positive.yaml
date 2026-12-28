@@ -1,0 +1,9 @@
+description: Local synthetic provider acceptance; no model calls
+prompts: ['fixed contract']
+providers: ['file://../../../integrations/observability/promptfoo_provider.py']
+tests:
+  - vars:
+      tools_called: []
+    assert:
+      - type: contains
+        value: '"model_calls": 0'

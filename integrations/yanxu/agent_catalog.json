@@ -1,0 +1,15 @@
+{
+  "version": "writing-agent-catalog-v1",
+  "source": "E:/AI/codex/writing-site/src/team.mjs",
+  "agents": [
+    {"id":"manager","tasks":["readiness"],"required_fields":["assignments","acceptance","blockers"],"dimensions":["任务覆盖","职责匹配","验收依据"]},
+    {"id":"topic_generator","tasks":["topic"],"required_fields":["candidates","research_question","feasibility"],"dimensions":["方向一致性","可行性","创新依据"]},
+    {"id":"knowledge","tasks":["references"],"required_fields":["references","evidence","locators"],"dimensions":["来源真实性","论据支持度","检索覆盖"]},
+    {"id":"writing","tasks":["proposal","draft","outline","reading","advisor","rewrite"],"required_fields":["content","evidence","limitations"],"dimensions":["任务完成度","论证连贯性","引用准确性","事实一致性"]},
+    {"id":"ppt","tasks":["defense"],"required_fields":["slides","speaker_notes","source_version"],"dimensions":["与论文一致","结构与可读性","可编辑性"]},
+    {"id":"charts","tasks":["dataset"],"required_fields":["statistics","chart","source_units"],"dimensions":["数值准确性","单位与来源","表达忠实性"]},
+    {"id":"integrity","tasks":["revise","integrity"],"required_fields":["issues","locations","evidence"],"dimensions":["问题定位准确性","证据完整性","误报与漏报"]}
+  ],
+  "support_tools": ["empirical"],
+  "limits": ["职责来自业务注册表；字段是评测归一化契约，非业务原始响应格式", "真实内容质量需要真实产物和人工校准"]
+}

@@ -1,0 +1,542 @@
+{
+  "name": "FinAgent 部门问数与主题导入 v1",
+  "snapshot": "synthetic-datahub-workbench-v1",
+  "cases": [
+    {
+      "id": "department_expense",
+      "input": {
+        "operation": "department_expense"
+      },
+      "expected": {
+        "status": 200,
+        "metric": "expense",
+        "version": "department-1.0",
+        "scope": "accepted_facts_only",
+        "rows": [
+          {
+            "department": "D02",
+            "amount": "50.00",
+            "source_ok": true
+          },
+          {
+            "department": "D03",
+            "amount": "40.00",
+            "source_ok": true
+          }
+        ],
+        "currency": "CNY",
+        "period": [
+          "2026-03",
+          "2026-03"
+        ],
+        "prior": [
+          [
+            "25.00",
+            "1",
+            null,
+            true
+          ],
+          [
+            null,
+            null,
+            "missing_prior_or_zero_denominator",
+            true
+          ]
+        ]
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "finance_top5",
+      "input": {
+        "operation": "finance_top5"
+      },
+      "expected": {
+        "status": 200,
+        "metric": "费用",
+        "version": "department-expense-1.0",
+        "scope": "accepted_facts_only",
+        "rows": [
+          {
+            "department": "D02",
+            "amount": "50.00",
+            "source_ok": true
+          },
+          {
+            "department": "D03",
+            "amount": "40.00",
+            "source_ok": true
+          },
+          {
+            "department": "D01",
+            "amount": "30.00",
+            "source_ok": true
+          },
+          {
+            "department": "D04",
+            "amount": "20.00",
+            "source_ok": true
+          },
+          {
+            "department": "D05",
+            "amount": "10.00",
+            "source_ok": true
+          }
+        ],
+        "mode": "controlled_template",
+        "query": {
+          "start_period": "2026-03",
+          "end_period": "2026-03",
+          "currency": "CNY"
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "finance_query_rejected",
+      "input": {
+        "operation": "finance_query_rejected"
+      },
+      "expected": {
+        "status": 422,
+        "error_code": "422"
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_balances",
+      "input": {
+        "operation": "theme_balances"
+      },
+      "expected": {
+        "csv": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "csv",
+          "row": {
+            "external_id": "csv",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "account_code": "6001",
+            "opening_debit": "0.00",
+            "opening_credit": "1.20",
+            "closing_debit": "0.00",
+            "closing_credit": "2.40"
+          }
+        },
+        "xlsx": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "xlsx",
+          "row": {
+            "external_id": "xlsx",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "account_code": "6001",
+            "opening_debit": "0.00",
+            "opening_credit": "1.20",
+            "closing_debit": "0.00",
+            "closing_credit": "2.40"
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_statements",
+      "input": {
+        "operation": "theme_statements"
+      },
+      "expected": {
+        "csv": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "csv",
+          "row": {
+            "external_id": "csv",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "statement": "income",
+            "item_code": "revenue",
+            "amount": "-1.20"
+          }
+        },
+        "xlsx": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "xlsx",
+          "row": {
+            "external_id": "xlsx",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "statement": "income",
+            "item_code": "revenue",
+            "amount": "-1.20"
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_receivables",
+      "input": {
+        "operation": "theme_receivables"
+      },
+      "expected": {
+        "csv": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "csv",
+          "row": {
+            "external_id": "csv",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "counterparty": "C01",
+            "due_date": "2026-04-01",
+            "amount": "12.30",
+            "settled": "2.00"
+          }
+        },
+        "xlsx": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "xlsx",
+          "row": {
+            "external_id": "xlsx",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "counterparty": "C01",
+            "due_date": "2026-04-01",
+            "amount": "12.30",
+            "settled": "2.00"
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_payables",
+      "input": {
+        "operation": "theme_payables"
+      },
+      "expected": {
+        "csv": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "csv",
+          "row": {
+            "external_id": "csv",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "counterparty": "S01",
+            "due_date": "2026-04-01",
+            "amount": "12.30",
+            "settled": "2.00"
+          }
+        },
+        "xlsx": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "xlsx",
+          "row": {
+            "external_id": "xlsx",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "counterparty": "S01",
+            "due_date": "2026-04-01",
+            "amount": "12.30",
+            "settled": "2.00"
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_budget",
+      "input": {
+        "operation": "theme_budget"
+      },
+      "expected": {
+        "csv": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "csv",
+          "row": {
+            "external_id": "csv",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "department": "D01",
+            "amount": "12.30"
+          }
+        },
+        "xlsx": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "xlsx",
+          "row": {
+            "external_id": "xlsx",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "department": "D01",
+            "amount": "12.30"
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_invoices",
+      "input": {
+        "operation": "theme_invoices"
+      },
+      "expected": {
+        "csv": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "csv",
+          "row": {
+            "external_id": "csv",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "invoice_number": "I01",
+            "supplier": "S01",
+            "amount": "12.30"
+          }
+        },
+        "xlsx": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "xlsx",
+          "row": {
+            "external_id": "xlsx",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "invoice_number": "I01",
+            "supplier": "S01",
+            "amount": "12.30"
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_reimbursements",
+      "input": {
+        "operation": "theme_reimbursements"
+      },
+      "expected": {
+        "csv": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "csv",
+          "row": {
+            "external_id": "csv",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "employee": "E01",
+            "department": "D01",
+            "invoice_number": "I01",
+            "amount": "12.30"
+          }
+        },
+        "xlsx": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "xlsx",
+          "row": {
+            "external_id": "xlsx",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "employee": "E01",
+            "department": "D01",
+            "invoice_number": "I01",
+            "amount": "12.30"
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_bank",
+      "input": {
+        "operation": "theme_bank"
+      },
+      "expected": {
+        "csv": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "csv",
+          "row": {
+            "external_id": "csv",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "account": "B01",
+            "direction": "inflow",
+            "amount": "12.30",
+            "reference": "R01"
+          }
+        },
+        "xlsx": {
+          "preview": 201,
+          "confirm": 200,
+          "confirmed_count": 1,
+          "accepted": 1,
+          "quarantined": 0,
+          "original_preserved": true,
+          "sha_matches": true,
+          "format": "xlsx",
+          "row": {
+            "external_id": "xlsx",
+            "date": "2026-03-01",
+            "currency": "CNY",
+            "data_kind": "simulated",
+            "account": "B01",
+            "direction": "inflow",
+            "amount": "12.30",
+            "reference": "R01"
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_manifest",
+      "input": {
+        "operation": "theme_manifest"
+      },
+      "expected": {
+        "missing": "not_assessed",
+        "matched": "matched",
+        "mismatched": "mismatched",
+        "overwrite": 409,
+        "confirm": 200,
+        "mismatch_confirm": 409,
+        "reader_put": 403,
+        "other_org_get": 404
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_quarantine",
+      "input": {
+        "operation": "theme_quarantine"
+      },
+      "expected": {
+        "without_ack": 409,
+        "stale_snapshot": 409,
+        "with_ack": 200,
+        "accepted": 1,
+        "quarantined": 1,
+        "isolated_rows": [3]
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "theme_period_revoke",
+      "input": {
+        "operation": "theme_period_revoke"
+      },
+      "expected": {
+        "close": "closed",
+        "blocked": 409,
+        "reopen": "open",
+        "confirm": "confirmed",
+        "repeat_same_batch": true,
+        "revoke": "revoked",
+        "reconfirm": 409,
+        "original_preserved": true
+      },
+      "evaluation": "data-platform-http-v1"
+    }
+  ]
+}

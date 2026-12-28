@@ -1,0 +1,10 @@
+# Optional data-platform integration dependencies. Core platform requirements remain separate.
+-r requirements.txt
+SQLAlchemy==2.1.8
+openpyxl==3.1.5
+psycopg[binary]==3.3.8
+pypdf==7.0.0
+reportlab==5.1.0
+langgraph==1.2.19
+mcp==2.3.0
+psutil==7.2.2

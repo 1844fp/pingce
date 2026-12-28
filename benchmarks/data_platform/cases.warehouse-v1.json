@@ -1,0 +1,111 @@
+{
+  "name": "FinAgent 工作台审批与 PostgreSQL 发布 v1",
+  "snapshot": "synthetic-datahub-warehouse-v1",
+  "cases": [
+    {
+      "id": "workbench_approval",
+      "input": {
+        "operation": "workbench_approval"
+      },
+      "expected": {
+        "create": 201,
+        "premature_draft": 409,
+        "self_review": 403,
+        "reader_review": 403,
+        "other_org_review": 404,
+        "approve": 200,
+        "review_actor_distinct": true,
+        "snapshot_unchanged": true,
+        "review_replay": 409,
+        "draft": "draft_only",
+        "draft_source_matches": true,
+        "currency": "CNY",
+        "data_kind": "simulated",
+        "lines": [
+          {
+            "account": "expense_pending_mapping",
+            "debit": "25.50",
+            "credit": "0.00"
+          },
+          {
+            "account": "payable_pending_mapping",
+            "debit": "0.00",
+            "credit": "25.50"
+          }
+        ]
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "warehouse_publish",
+      "input": {
+        "operation": "warehouse_publish"
+      },
+      "expected": {
+        "ledger_states": [
+          "published",
+          "already_published"
+        ],
+        "ledger_batch_matches": true,
+        "counts": {
+          "metadata.data_batch": 1,
+          "ods.raw_vouchers": 7,
+          "dwd.fact_journal_entry": 6,
+          "metadata.rejected_rows": 1
+        },
+        "workbench": {
+          "approved": {
+            "review": "approved",
+            "publish_statuses": [
+              200,
+              200
+            ],
+            "receipt_matches": true
+          },
+          "rejected": {
+            "review": "rejected",
+            "publish_statuses": [
+              200,
+              200
+            ],
+            "receipt_matches": true
+          }
+        },
+        "stored": {
+          "approved": {
+            "bytes_match": true,
+            "amount": "25.50",
+            "data_kind": "simulated",
+            "state": "accepted",
+            "errors": []
+          },
+          "rejected": {
+            "bytes_match": true,
+            "amount": "25.50",
+            "data_kind": "simulated",
+            "state": "quarantined",
+            "errors": [
+              "human_rejected"
+            ]
+          }
+        },
+        "stored_rows": 2,
+        "own_metrics": [
+          {
+            "revenue": "100.00",
+            "batch_matches": true,
+            "data_kind": [
+              "simulated"
+            ]
+          }
+        ],
+        "other_metrics": [],
+        "reader_base_table_denied": true,
+        "foreign_ledger": 404,
+        "foreign_document": 404,
+        "foreign_batch": 404
+      },
+      "evaluation": "data-platform-http-v1"
+    }
+  ]
+}

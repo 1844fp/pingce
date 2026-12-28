@@ -1,0 +1,194 @@
+{
+  "name": "FinAgent Agent、MCP 与运行恢复 v1",
+  "snapshot": "synthetic-datahub-orchestration-v1",
+  "cases": [
+    {
+      "id": "agent_approval",
+      "input": {
+        "operation": "agent_approval"
+      },
+      "expected": {
+        "orchestrator": "langgraph",
+        "checkpoint": "sqlite_node_ledger",
+        "initial": "awaiting_approval",
+        "initial_nodes": [
+          "analysis",
+          "audit",
+          "budget",
+          "data"
+        ],
+        "initial_data_first": true,
+        "self_review": 403,
+        "preapproval": "awaiting_approval",
+        "preapproval_no_report": true,
+        "foreign_resume": 404,
+        "foreign_read": 404,
+        "approved": "approved",
+        "repeated_review": 409,
+        "completed": "completed",
+        "report_last": true,
+        "resume_nodes": {
+          "data": "reused",
+          "analysis": "reused",
+          "budget": "reused",
+          "audit": "reused",
+          "report": "completed"
+        },
+        "replay_reuses_all": true,
+        "persisted": true,
+        "revenue": [
+          "100.00"
+        ],
+        "batch_linked": true,
+        "rejected": "rejected",
+        "rejected_resume": 409
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "harness_faults",
+      "input": {
+        "operation": "harness_faults"
+      },
+      "expected": {
+        "parallel": "completed",
+        "barrier_passed": true,
+        "report_saw_dependencies": [
+          "analysis",
+          "audit",
+          "budget",
+          "data"
+        ],
+        "timeout": "failed",
+        "late_returned": true,
+        "late_not_checkpointed": true,
+        "recovered": "completed",
+        "replacement": "replacement-response",
+        "recovery": {
+          "data": [
+            "reused",
+            1
+          ],
+          "analysis": [
+            "completed",
+            2
+          ],
+          "report": [
+            "completed",
+            1
+          ]
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "mcp_chain",
+      "input": {
+        "operation": "mcp_chain"
+      },
+      "expected": {
+        "tools": [
+          "get_batch_quality",
+          "get_budget_execution",
+          "get_data_quality",
+          "get_lineage",
+          "get_metric_definition",
+          "get_report_evidence",
+          "query_finance_metrics",
+          "review_financial_risks"
+        ],
+        "http_statuses": {
+          "own": [200, 200, 200, 200, 200, 200, 200],
+          "other": [200, 200, 200, 200, 200, 404, 404],
+          "invalid": [401, 401, 401, 401, 401, 401, 401]
+        },
+        "own_revenue": [
+          "100.00"
+        ],
+        "lineage_bound": true,
+        "report_bound": true,
+        "definition_ids": [
+          "metric-operating-1"
+        ],
+        "definition_hash_valid": true,
+        "budget": [
+          [
+            "D01",
+            "1.00",
+            "0.00"
+          ]
+        ],
+        "rejected_risk_bound": true,
+        "quality": [
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "other_no_data": true,
+        "other_denied_quality": true,
+        "invalid_denied": [
+          "get_batch_quality",
+          "get_budget_execution",
+          "get_data_quality",
+          "get_lineage",
+          "get_report_evidence",
+          "query_finance_metrics",
+          "review_financial_risks"
+        ],
+        "local_definition_credential_independent": true
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "leased_recovery",
+      "input": {
+        "operation": "leased_recovery"
+      },
+      "expected": {
+        "first_claim_matches": true,
+        "duplicate_claim_denied": true,
+        "reclaim_new_owner": true,
+        "stale_finish_denied": true,
+        "new_finish": true,
+        "status": "completed",
+        "attempts": 2,
+        "result": {
+          "synthetic": "committed"
+        },
+        "cancel_status": "cancelled",
+        "cancel_late_denied": true,
+        "foreign": 404,
+        "restore_completed_matches": true,
+        "restore_cancelled_matches": true
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "briefing",
+      "input": {
+        "operation": "briefing"
+      },
+      "expected": {
+        "created": 201,
+        "conflict": 409,
+        "daily_replay": true,
+        "next_distinct": true,
+        "status": "completed",
+        "notification": "not_configured",
+        "foreign": 404,
+        "snapshot": [
+          [
+            "100.00",
+            true
+          ]
+        ]
+      },
+      "evaluation": "data-platform-http-v1"
+    }
+  ]
+}

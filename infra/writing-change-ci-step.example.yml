@@ -1,0 +1,11 @@
+# Owner template for a protected Windows CI job. Use an isolated trusted runner,
+# clean candidate at E:/AI/codex/writing-site, trusted evaluator outside that tree.
+# BASE_SHA / CANDIDATE_SHA are supplied by the owner's CI commit metadata.
+# No upload, checkout, model call or deployment is configured by this example.
+steps:
+  - name: Run change-selected offline paper evaluation
+    shell: pwsh
+    working-directory: E:/Codex/评测中台
+    run: |
+      & ./.venv/Scripts/python.exe scripts/writing_change_ci.py --base $env:BASE_SHA --head $env:CANDIDATE_SHA
+      exit $LASTEXITCODE

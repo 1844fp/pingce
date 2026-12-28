@@ -48,9 +48,10 @@ def restore(bundle,destination):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('operation',choices=['backup','restore']);parser.add_argument('--source',type=Path);parser.add_argument('--destination',type=Path,required=True)
+    parser.add_argument('--service',choices=['hub','writing','data'],default='hub',help='Select the independent instance to back up')
     args=parser.parse_args()
     if not args.destination.resolve().is_relative_to(ROOT):parser.error('目标必须位于项目根目录内')
-    if args.operation=='backup':result=create(ROOT,args.destination)
+    if args.operation=='backup':result=create(ROOT if args.service=='hub' else ROOT/'instances'/args.service,args.destination)
     else:
         if not args.source:parser.error('恢复需要--source')
         result=restore(args.source,args.destination)

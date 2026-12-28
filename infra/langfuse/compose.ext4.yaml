@@ -1,0 +1,6 @@
+services:
+  clickhouse:
+    volumes:
+      - type: bind
+        source: /mnt/evaluation-clickhouse
+        target: /var/lib/clickhouse

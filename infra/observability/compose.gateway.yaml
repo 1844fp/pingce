@@ -1,0 +1,12 @@
+services:
+  litellm:
+    image: ${LITELLM_IMAGE:?set verified 1.110.2 image digest}
+    ports:
+      - "127.0.0.1:4400:4000"
+    volumes:
+      - ./litellm.config.yaml:/app/config.yaml:ro
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?required}
+      LITELLM_TELEMETRY: "False"
+    restart: unless-stopped

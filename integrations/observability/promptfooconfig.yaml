@@ -1,0 +1,13 @@
+description: Offline adapter contract only, not model quality
+prompts:
+  - fixed local tool contract
+providers:
+  - file://promptfoo_provider.py
+tests:
+  - vars:
+      tools_called: [search]
+    assert:
+      - type: contains
+        value: '"model_calls": 0'
+      - type: contains
+        value: '"search"'

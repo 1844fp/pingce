@@ -1,0 +1,7 @@
+import {useEffect,useState} from 'react';
+const STATES:Record<string,string>={current:'当前版本执行证据',no_execution:'尚无执行记录',stale:'历史证据已过期',source_unavailable:'目标源码不可读取',configuration_error:'套件配置不可读取'};
+export function CapabilityCoverage({api}:{api:(path:string)=>Promise<any>}){
+ const [data,setData]=useState<any>(null),[error,setError]=useState('');
+ useEffect(()=>{let alive=true;async function refresh(){try{const result=await api('capabilities');if(alive){setData(result);setError('')}}catch(error){if(alive)setError((error as Error).message)}}refresh();const timer=setInterval(refresh,5000);return()=>{alive=false;clearInterval(timer)}},[]);
+ return <section className="panel"><h2>支持范围与本版验收证据</h2><p>配置、执行与真实验收分别统计。历史通过不能替代新版执行。</p>{error&&<p role="alert" className="error">读取失败：{error}。下方内容仅为上次读取结果。</p>}{!data&&!error&&<p role="status">正在读取覆盖证据…</p>}{data?.suites.map((s:any)=><article className="target" key={s.suite}><b>{s.label}</b><p>配置 {s.configured_cases} 场景 · 当前执行 {s.executed_cases??0} 场景 · 诊断验证 {s.diagnostic_verified_cases??0} 场景</p><p>{STATES[s.evidence_status]||'尚无当前有效执行证据'}</p>{s.current_evidence&&<p>{s.current_evidence.status} · {s.current_evidence.gate} · {s.current_evidence.completed}/{s.current_evidence.total}</p>}<p>真实质量验收：{s.real_quality_validated===true?'已验证':'未验证'}</p><small>{s.current_evidence?.run_id||'不沿用历史验收结论'} · 历史 {s.historical_runs||0} 次</small><p>{s.scope}</p></article>)}{data&&<><h3>仍待真实环境验证</h3>{data.unvalidated.map((item:string)=><p key={item}>{item}</p>)}<small>{data.limits}</small></>}</section>
+}

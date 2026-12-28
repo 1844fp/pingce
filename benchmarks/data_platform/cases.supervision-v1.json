@@ -1,0 +1,24 @@
+{
+  "name": "FinAgent 本机简报监督运行 v1",
+  "snapshot": "synthetic-datahub-supervision-v1",
+  "cases": [
+    {
+      "id": "briefing_supervisor",
+      "input": {"operation": "briefing_supervisor"},
+      "expected": {
+        "worker_terminated": true,
+        "worker_restarted": true,
+        "duplicate_rejected": true,
+        "healthy_status": true,
+        "parent_restarted": true,
+        "one_daily_record": true,
+        "status": "stopped",
+        "graceful_stop": true,
+        "events_valid": true,
+        "notification": "not_configured",
+        "source_bound": true
+      },
+      "evaluation": "data-platform-http-v1"
+    }
+  ]
+}

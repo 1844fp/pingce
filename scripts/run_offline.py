@@ -9,6 +9,9 @@ from urllib.parse import urlparse
 from pathlib import Path
 
 SUITES={'modules':'yanxu-local','workflow':'yanxu-workflow','lifecycle':'yanxu-lifecycle','boundaries':'yanxu-boundaries','knowledge':'yanxu-knowledge'}
+CORE_SUITES=tuple(SUITES)
+SUITES['browser']='yanxu-browser'
+SUITES['data']='data-platform-local'
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -34,10 +37,12 @@ def main():
         with opener.open(request,timeout=15) as response:return json.load(response)
     reports=[]; active=None
     try:
-        for suite in SUITES if args.suite=='all' else [args.suite]:
-            dataset=api('datasets',api('templates/yanxu-writing?suite='+suite))
+        # Keep historical all=the five headless-module suites; browser needs Edge/Playwright and is explicit.
+        for suite in CORE_SUITES if args.suite=='all' else [args.suite]:
+            template='templates/data-platform' if suite=='data' else 'templates/yanxu-writing?suite='+suite
+            dataset=api('datasets',api(template))
             target=api('targets',{'name':'离线批量 '+suite,'adapter':SUITES[suite],'revision':'offline-acceptance','mode':'correct'})
-            run=api('runs',{'name':'离线批量 '+suite,'dataset_id':dataset['id'],'target_id':target['id'],'timeout_seconds':15,'max_calls':100},str(uuid.uuid4()))
+            run=api('runs',{'name':'离线批量 '+suite,'dataset_id':dataset['id'],'target_id':target['id'],'timeout_seconds':60 if suite=='browser' else 15,'max_calls':100},str(uuid.uuid4()))
             active=run['id'];deadline=time.monotonic()+args.timeout
             while run['status'] in ('QUEUED','RUNNING'):
                 if time.monotonic()>deadline:

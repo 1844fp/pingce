@@ -1,0 +1,9 @@
+import {useEffect,useState} from 'react';
+export function WritingMetrics({api}:{api:(path:string,body?:any)=>Promise<any>}){
+ const [rows,setRows]=useState<any[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false),[selected,setSelected]=useState('');
+ async function refresh(){try{setRows(await api('writing-metrics/reports'));setError('')}catch(e){setError((e as Error).message)}}
+ useEffect(()=>{refresh()},[]);
+ async function run(){setBusy(true);try{const r=await api('writing-metrics/diagnostic',{});await refresh();setSelected(r.id)}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
+ const current=rows.find(r=>r.id===selected)||rows[0],report=current?.body;
+ return <section className="panel"><h2>写作专用指标与版本比较</h2><p>离线诊断验证指标计算，不代表真实用户或模型效果。缺少人工标签、用户采纳与计时记录时保留空值。</p><button disabled={busy} onClick={run}>{busy?'正在诊断…':'运行两个合成版本诊断'}</button><button disabled={busy} onClick={refresh}>刷新报告</button>{error&&<p role="alert" className="error">{error}</p>}<label>不可变报告<select value={current?.id||''} onChange={e=>setSelected(e.target.value)}><option value="">选择报告</option>{rows.map(r=><option key={r.id} value={r.id}>{r.body.baseline_version} → {r.body.candidate_version} · {r.id}</option>)}</select></label>{report&&<><p>证据层：{report.evidence_mode} · {report.baseline_version} → {report.candidate_version}</p><div style={{overflowX:'auto'}}><table><thead><tr><th>指标</th><th>基线</th><th>候选</th><th>差值</th><th>判断与缺失原因</th></tr></thead><tbody>{Object.entries(report.changes).map(([key,value]:[string,any])=><tr key={key}><td>{key}</td><td>{value.baseline??'未测量'}</td><td>{value.candidate??'未测量'}</td><td>{value.delta??'不可比较'}</td><td>{value.outcome}<br/>{report.baseline.strata[report.evidence_mode].metrics[key].reason}<br/>{report.candidate.strata[report.evidence_mode].metrics[key].reason}</td></tr>)}</tbody></table></div><details><summary>分母、证据与指标版本</summary><pre>{JSON.stringify(report,null,2)}</pre></details></>}</section>
+}

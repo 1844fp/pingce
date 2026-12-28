@@ -1,0 +1,4 @@
+# Isolated optional environment; do not replace the application environment.
+langfuse==5.2.0
+deepeval==4.3.4
+litellm==1.110.2

@@ -1,0 +1,490 @@
+{
+  "name": "FinAgent 财务、五单、风控及报告 v1",
+  "snapshot": "synthetic-datahub-quality-v1",
+  "cases": [
+    {
+      "id": "cfo_ratios",
+      "input": {
+        "operation": "cfo_ratios"
+      },
+      "expected": {
+        "precision_rejected": 422,
+        "pending": 409,
+        "approved": "approved",
+        "foreign": 404,
+        "source_matches": true,
+        "version": "cfo-decimal-1.0",
+        "scenario_source_matches": true,
+        "ratios": {
+          "net_margin": {
+            "value": "0.2",
+            "reason": null
+          },
+          "roe": {
+            "value": "0.25",
+            "reason": null
+          },
+          "current_ratio": {
+            "value": "3",
+            "reason": null
+          },
+          "quick_ratio": {
+            "value": "2.5",
+            "reason": null
+          },
+          "debt_ratio": {
+            "value": "0.4",
+            "reason": null
+          },
+          "receivable_turnover": {
+            "value": "4",
+            "reason": null
+          },
+          "inventory_turnover": {
+            "value": "2",
+            "reason": null
+          },
+          "free_cash_flow": {
+            "value": "20.01",
+            "reason": null
+          }
+        },
+        "scenario": {
+          "value": null,
+          "reason": null,
+          "operating_profit": "32.00",
+          "adjusted": {
+            "revenue": "90.00",
+            "cost": "33.00",
+            "expense": "25.00"
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "cfo_ratio_edges",
+      "input": {
+        "operation": "cfo_ratio_edges"
+      },
+      "expected": {
+        "precision_rejected": 422,
+        "pending": 409,
+        "approved": "approved",
+        "foreign": 404,
+        "source_matches": true,
+        "version": "cfo-decimal-1.0",
+        "scenario_source_matches": true,
+        "ratios": {
+          "net_margin": {
+            "value": null,
+            "reason": "zero_denominator"
+          },
+          "roe": {
+            "value": null,
+            "reason": "missing:equity_close,equity_open"
+          },
+          "current_ratio": {
+            "value": null,
+            "reason": "missing:current_assets,current_liabilities"
+          },
+          "quick_ratio": {
+            "value": null,
+            "reason": "missing:current_assets,current_liabilities,inventory_close"
+          },
+          "debt_ratio": {
+            "value": null,
+            "reason": "missing:assets,liabilities"
+          },
+          "receivable_turnover": {
+            "value": null,
+            "reason": "missing:credit_sales,receivables_close,receivables_open"
+          },
+          "inventory_turnover": {
+            "value": null,
+            "reason": "missing:cost,inventory_close,inventory_open"
+          },
+          "free_cash_flow": {
+            "value": null,
+            "reason": "missing:capex,operating_cash_flow"
+          }
+        },
+        "scenario": {
+          "value": null,
+          "reason": "missing_revenue_cost_expense",
+          "operating_profit": null,
+          "adjusted": null
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "revenue_backtest",
+      "input": {
+        "operation": "revenue_backtest"
+      },
+      "expected": {
+        "status": 200,
+        "missing_month": 422,
+        "sources": [
+          [
+            "2026-01",
+            "100.00",
+            true
+          ],
+          [
+            "2026-02",
+            "25.00",
+            true
+          ],
+          [
+            "2026-03",
+            "60.00",
+            true
+          ],
+          [
+            "2026-04",
+            "80.00",
+            true
+          ]
+        ],
+        "parameters": {
+          "start_period": "2026-01",
+          "end_period": "2026-04",
+          "currency": "CNY",
+          "window": 2,
+          "metric": "revenue"
+        },
+        "method": "baseline_rolling_mean_one_step_revenue",
+        "predictions": [
+          {
+            "period": "2026-03",
+            "training_periods": [
+              "2026-01",
+              "2026-02"
+            ],
+            "forecast": "62.50",
+            "actual": "60.00",
+            "absolute_error": "2.50",
+            "naive_forecast": "25.00",
+            "naive_absolute_error": "35.00"
+          },
+          {
+            "period": "2026-04",
+            "training_periods": [
+              "2026-02",
+              "2026-03"
+            ],
+            "forecast": "42.50",
+            "actual": "80.00",
+            "absolute_error": "37.50",
+            "naive_forecast": "60.00",
+            "naive_absolute_error": "20.00"
+          }
+        ],
+        "mae": "20.00",
+        "naive_mae": "27.50",
+        "forecast_next": "70.00"
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "procurement_match",
+      "input": {
+        "operation": "procurement_match"
+      },
+      "expected": {
+        "reader": 403,
+        "incomplete": "quarantined",
+        "missing": [
+          "invoice",
+          "payment",
+          "purchase_order",
+          "receipt"
+        ],
+        "duplicate": "already_registered",
+        "overwrite": 409,
+        "version": "five-document-exact-1.0",
+        "evidence_count": 5,
+        "hashes_match": true,
+        "contract_exact": [
+          "999999999999.99",
+          "2.000001",
+          "S01"
+        ],
+        "wrong_currency": 404,
+        "foreign": 404,
+        "status": "matched",
+        "differences": []
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "procurement_conflict",
+      "input": {
+        "operation": "procurement_conflict"
+      },
+      "expected": {
+        "reader": 403,
+        "incomplete": "quarantined",
+        "missing": [
+          "invoice",
+          "payment",
+          "purchase_order",
+          "receipt"
+        ],
+        "duplicate": "already_registered",
+        "overwrite": 409,
+        "version": "five-document-exact-1.0",
+        "evidence_count": 5,
+        "hashes_match": true,
+        "contract_exact": [
+          "999999999999.99",
+          "2.000001",
+          "S01"
+        ],
+        "wrong_currency": 404,
+        "foreign": 404,
+        "status": "quarantined",
+        "differences": [
+          "amount",
+          "quantity",
+          "supplier"
+        ]
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "risk_positive",
+      "input": {
+        "operation": "risk_positive"
+      },
+      "expected": {
+        "version": "finance-risk-1.0",
+        "rules": {
+          "duplicate_expense": {
+            "status": "evaluated",
+            "findings": [
+              "document-0",
+              "document-1"
+            ],
+            "classification_valid": true
+          },
+          "large_amount": {
+            "status": "evaluated",
+            "findings": [
+              "document-2"
+            ],
+            "classification_valid": true
+          },
+          "split_expense": {
+            "status": "evaluated",
+            "findings": [
+              "document-0",
+              "document-1",
+              "document-2"
+            ],
+            "classification_valid": true
+          },
+          "weekend": {
+            "status": "evaluated",
+            "findings": [
+              "document-0",
+              "document-1",
+              "document-2"
+            ],
+            "classification_valid": true
+          },
+          "new_supplier": {
+            "status": "evaluated",
+            "findings": [
+              "document-2"
+            ],
+            "classification_valid": true
+          },
+          "budget_exceeded": {
+            "status": "evaluated",
+            "findings": [
+              "department:2026-06:D02"
+            ],
+            "classification_valid": true
+          },
+          "unbalanced_voucher": {
+            "status": "evaluated",
+            "findings": [],
+            "classification_valid": true
+          },
+          "expense_growth": {
+            "status": "evaluated",
+            "findings": [
+              "department:2026-06:D02"
+            ],
+            "classification_valid": true
+          }
+        },
+        "foreign_all_unassessed": true
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "risk_missing",
+      "input": {
+        "operation": "risk_missing"
+      },
+      "expected": {
+        "version": "finance-risk-1.0",
+        "rules": {
+          "duplicate_expense": {
+            "status": "not_evaluated",
+            "findings": [],
+            "classification_valid": true
+          },
+          "large_amount": {
+            "status": "evaluated",
+            "findings": [],
+            "classification_valid": true
+          },
+          "split_expense": {
+            "status": "not_evaluated",
+            "findings": [],
+            "classification_valid": true
+          },
+          "weekend": {
+            "status": "evaluated",
+            "findings": [],
+            "classification_valid": true
+          },
+          "new_supplier": {
+            "status": "not_evaluated",
+            "findings": [],
+            "classification_valid": true
+          },
+          "budget_exceeded": {
+            "status": "not_evaluated",
+            "findings": [],
+            "classification_valid": true
+          },
+          "unbalanced_voucher": {
+            "status": "evaluated",
+            "findings": [],
+            "classification_valid": true
+          },
+          "expense_growth": {
+            "status": "not_evaluated",
+            "findings": [],
+            "classification_valid": true
+          }
+        },
+        "foreign_all_unassessed": true
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "aging",
+      "input": {
+        "operation": "aging"
+      },
+      "expected": {
+        "outstanding": "60.03",
+        "foreign_total": "0.00",
+        "rows": [
+          [
+            "current",
+            "20.01",
+            0,
+            "未逾期"
+          ],
+          [
+            "late",
+            "20.01",
+            31,
+            "31-90天"
+          ],
+          [
+            "older",
+            "20.01",
+            90,
+            "31-90天"
+          ]
+        ]
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "cashflow",
+      "input": {
+        "operation": "cashflow"
+      },
+      "expected": {
+        "matched": [
+          [
+            "100.00",
+            true
+          ]
+        ],
+        "unmatched_bank": [
+          "expense"
+        ],
+        "cashflow": [
+          [
+            "operating",
+            "100.00",
+            "9.99",
+            "90.01",
+            [
+              "simulated"
+            ]
+          ]
+        ],
+        "missing_periods": [
+          "2026-02",
+          "2026-03"
+        ],
+        "missing_forecast": [],
+        "candidate_created": 201,
+        "after_duplicate_matches": 0,
+        "ambiguous_candidates": [
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "report_exports",
+      "input": {
+        "operation": "report_exports"
+      },
+      "expected": {
+        "xlsx": {
+          "period": "2026-01",
+          "currency": "CNY",
+          "revenue": "100.00",
+          "cost": "0.00",
+          "expense": "0.00",
+          "gross_profit": "100.00",
+          "operating_profit": "100.00",
+          "data_kind": "simulated",
+          "batch_matches": true
+        },
+        "docx": {
+          "amount": true,
+          "operating_profit": true,
+          "batch_matches": true,
+          "simulated": true,
+          "period_currency": true
+        },
+        "pdf": {
+          "amount": true,
+          "operating_profit": true,
+          "batch_matches": true,
+          "simulated": true,
+          "period_currency": true
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    }
+  ]
+}

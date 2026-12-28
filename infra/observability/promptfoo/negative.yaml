@@ -1,0 +1,9 @@
+description: Deliberate failed assertion proving negative detection
+prompts: ['fixed contract']
+providers: ['file://../../../integrations/observability/promptfoo_provider.py']
+tests:
+  - vars:
+      tools_called: []
+    assert:
+      - type: contains
+        value: 'NEVER_PRESENT_NEGATIVE_CONTROL'

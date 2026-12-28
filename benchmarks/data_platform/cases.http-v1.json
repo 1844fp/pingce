@@ -1,0 +1,180 @@
+{
+  "name": "FinAgent 双组织原生 HTTP v1",
+  "snapshot": "synthetic-datahub-http-v1",
+  "cases": [
+    {
+      "id": "cny_january",
+      "input": {
+        "operation": "cny_january"
+      },
+      "expected": {
+        "status": 200,
+        "body": [
+          {
+            "period": "2026-01",
+            "currency": "CNY",
+            "revenue": "100.00",
+            "cost": "0.00",
+            "expense": "0.00",
+            "gross_profit": "100.00",
+            "operating_profit": "100.00",
+            "gross_margin": "1",
+            "batch_ids": [
+              "synthetic-seed"
+            ],
+            "metric_version": "1.0",
+            "data_kind": [
+              "simulated"
+            ]
+          }
+        ]
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "usd_january",
+      "input": {
+        "operation": "usd_january"
+      },
+      "expected": {
+        "status": 200,
+        "body": [
+          {
+            "period": "2026-01",
+            "currency": "USD",
+            "revenue": "7.00",
+            "cost": "0.00",
+            "expense": "0.00",
+            "gross_profit": "7.00",
+            "operating_profit": "7.00",
+            "gross_margin": "1",
+            "batch_ids": [
+              "synthetic-seed"
+            ],
+            "metric_version": "1.0",
+            "data_kind": [
+              "simulated"
+            ]
+          }
+        ]
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "cny_february",
+      "input": {
+        "operation": "cny_february"
+      },
+      "expected": {
+        "status": 200,
+        "body": [
+          {
+            "period": "2026-02",
+            "currency": "CNY",
+            "revenue": "25.00",
+            "cost": "0.00",
+            "expense": "0.00",
+            "gross_profit": "25.00",
+            "operating_profit": "25.00",
+            "gross_margin": "1",
+            "batch_ids": [
+              "synthetic-seed"
+            ],
+            "metric_version": "1.0",
+            "data_kind": [
+              "simulated"
+            ]
+          }
+        ]
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "empty_period",
+      "input": {
+        "operation": "empty_period"
+      },
+      "expected": {
+        "status": 200,
+        "body": []
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "invalid_period",
+      "input": {
+        "operation": "invalid_period"
+      },
+      "expected": {
+        "status": 422,
+        "body": {
+          "error_code": "validation_error"
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "other_org_finance",
+      "input": {
+        "operation": "other_org_finance"
+      },
+      "expected": {
+        "status": 200,
+        "body": []
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "other_org_batch",
+      "input": {
+        "operation": "other_org_batch"
+      },
+      "expected": {
+        "status": 404,
+        "body": {
+          "error_code": "404"
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "reader_write",
+      "input": {
+        "operation": "reader_write"
+      },
+      "expected": {
+        "status": 403,
+        "body": {
+          "error_code": "forbidden"
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "invalid_session",
+      "input": {
+        "operation": "invalid_session"
+      },
+      "expected": {
+        "status": 401,
+        "body": {
+          "error_code": "unauthorized"
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "anonymous",
+      "input": {
+        "operation": "anonymous"
+      },
+      "expected": {
+        "status": 401,
+        "body": {
+          "error_code": "unauthorized"
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/langfuse/langfuse/v4.59.0/docker-compose.yml",
+  "tag": "v4.59.0",
+  "commit": "3aa29f7b41e3e007ab1efd2856ffca50ee7a9006",
+  "sha256": "170198856803ec03f44dcc06e23bd7b701ff912ec0cab7c41e5bf3062a438da7",
+  "server_version": "4.59.0",
+  "sdk_version": "5.2.0",
+  "runtime_verified": false,
+  "image_lock_sha256": "ce139fb7b23bccabf3a7956ca7dc7f14ac9eab722ebd073cc054f35c623e64e8",
+  "compose_config_verified": true
+}

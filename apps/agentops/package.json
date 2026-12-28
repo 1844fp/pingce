@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.10.0",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@langchain/core": "1.5.4",
+    "@langchain/langgraph": "1.8.0",
+    "@opencode-ai/sdk": "1.19.6",
+    "opencode-windows-x64": "1.19.6"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "name": "FinAgent 预算、专项回测与进程恢复 v1",
+  "snapshot": "synthetic-datahub-followup-v1",
+  "cases": [
+    {
+      "id": "budget_special",
+      "input": {
+        "operation": "budget_special"
+      },
+      "expected": {
+        "replayed_same_id": true,
+        "conflict": 409,
+        "read": 200,
+        "other_empty": true,
+        "department_count": 6,
+        "scope_valid": true,
+        "rows": {
+          "D01": {
+            "budget": "0.00",
+            "actual": "30.00",
+            "variance": "30.00",
+            "execution_rate": null,
+            "over_budget": false,
+            "budget_missing": false,
+            "registers_match": true
+          },
+          "D02": {
+            "budget": "40.00",
+            "actual": "50.00",
+            "variance": "10.00",
+            "execution_rate": "1.25",
+            "over_budget": true,
+            "budget_missing": false,
+            "registers_match": true
+          },
+          "D03": {
+            "budget": "0.00",
+            "actual": "40.00",
+            "variance": "40.00",
+            "execution_rate": null,
+            "over_budget": false,
+            "budget_missing": true,
+            "registers_match": true
+          }
+        }
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "expense_backtest",
+      "input": {
+        "operation": "expense_backtest"
+      },
+      "expected": {
+        "method": "baseline_rolling_mean_one_step_expense",
+        "mae": "499.95",
+        "naive_mae": "499.90",
+        "forecast_next": "500.15",
+        "sources": [
+          [
+            "2026-01",
+            "0.10"
+          ],
+          [
+            "2026-02",
+            "0.20"
+          ],
+          [
+            "2026-03",
+            "0.30"
+          ],
+          [
+            "2026-04",
+            "1000.00"
+          ]
+        ],
+        "predictions": [
+          {
+            "period": "2026-03",
+            "training_periods": [
+              "2026-01",
+              "2026-02"
+            ],
+            "forecast": "0.15",
+            "actual": "0.30",
+            "absolute_error": "0.15",
+            "naive_forecast": "0.20",
+            "naive_absolute_error": "0.10"
+          },
+          {
+            "period": "2026-04",
+            "training_periods": [
+              "2026-02",
+              "2026-03"
+            ],
+            "forecast": "0.25",
+            "actual": "1000.00",
+            "absolute_error": "999.75",
+            "naive_forecast": "0.30",
+            "naive_absolute_error": "999.70"
+          }
+        ],
+        "missing": 422,
+        "foreign": 422,
+        "future_invariant": true,
+        "source_bound": true
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "cashflow_backtest",
+      "input": {
+        "operation": "cashflow_backtest"
+      },
+      "expected": {
+        "method": "baseline_rolling_mean_one_step_operating_cashflow",
+        "mae": "50.005",
+        "naive_mae": "40.00",
+        "forecast_next": "65.01",
+        "sources": [
+          [
+            "2026-01",
+            "-10.01"
+          ],
+          [
+            "2026-02",
+            "20.01"
+          ],
+          [
+            "2026-03",
+            "30.01"
+          ],
+          [
+            "2026-04",
+            "100.01"
+          ]
+        ],
+        "predictions": [
+          {
+            "period": "2026-03",
+            "training_periods": [
+              "2026-01",
+              "2026-02"
+            ],
+            "forecast": "5.00",
+            "actual": "30.01",
+            "absolute_error": "25.01",
+            "naive_forecast": "20.01",
+            "naive_absolute_error": "10.00"
+          },
+          {
+            "period": "2026-04",
+            "training_periods": [
+              "2026-02",
+              "2026-03"
+            ],
+            "forecast": "25.01",
+            "actual": "100.01",
+            "absolute_error": "75.00",
+            "naive_forecast": "30.01",
+            "naive_absolute_error": "70.00"
+          }
+        ],
+        "self_review": 403,
+        "pending_month": 422,
+        "foreign": 422,
+        "ambiguous": 409,
+        "future_invariant": true,
+        "source_bound": true
+      },
+      "evaluation": "data-platform-http-v1"
+    },
+    {
+      "id": "process_recovery",
+      "input": {
+        "operation": "process_recovery"
+      },
+      "expected": {
+        "crash_exit": 23,
+        "claimed_expected_job": true,
+        "interrupted_status": "running",
+        "interrupted_attempts": 1,
+        "interrupted_has_no_result": true,
+        "different_process": true,
+        "replacement_ran": true,
+        "final_status": "completed",
+        "final_attempts": 2,
+        "report_linked": true
+      },
+      "evaluation": "data-platform-http-v1"
+    }
+  ]
+}

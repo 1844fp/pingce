@@ -36,6 +36,8 @@ def test_http_decoded_size_limit_and_no_retry(monkeypatch):
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
             calls.append(1)
+            # Consume the POST before closing the socket so Windows delivers the response.
+            self.rfile.read(int(self.headers['Content-Length']))
             self.send_response(200)
             self.send_header('Content-Encoding','gzip')
             self.send_header('Content-Length',str(len(compressed)))

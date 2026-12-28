@@ -1,0 +1,30 @@
+{
+  "version": "writing-monitoring-v1",
+  "catalog_version": "writing-agent-catalog-v2",
+  "initial_evidence": {"quality": "NOT_COLLECTED", "behavior": "NOT_COLLECTED", "usage": "NOT_COLLECTED"},
+  "website": {
+    "manager": {"readiness": "核对任务分派、验收依据和阻塞项"},
+    "topic_generator": {"topic": "核对研究问题、可行性和新颖性依据"},
+    "knowledge": {"references": "查阅原始来源，核对出处、定位与主张"},
+    "writing": {
+      "proposal": "核对研究问题、设计、数据可得性与局限",
+      "draft": "核对论证、引用定位、原始事实与数字",
+      "outline": "核对章节与研究问题对应关系及论证顺序",
+      "reading": "用原文校验摘要、方法、结论和局限",
+      "advisor": "核对建议与导师原始要求及可执行性",
+      "rewrite": "对照修改前后，核查范围、事实、数字和引用"
+    },
+    "ppt": {"defense": "打开可编辑交付物，核对源稿版本、数值与讲稿"},
+    "charts": {"dataset": "从冻结数据重算图表数值，核对单位与来源"},
+    "integrity": {
+      "revise": "核对问题定位、修订范围与作者确认",
+      "integrity": "用人工标注核查误报漏报及证据出处",
+      "expression": "逐段对比表达修改，核对原意与引用保留"
+    },
+    "academic_quality": {"quality-center": "由专家核查题目与设计、证据、定位和换序复评"}
+  },
+  "local_only": {
+    "database": {"database": "核对只读访问、数据快照、字段字典及来源"},
+    "empirical": {"empirical": "从冻结数据和代码复算结果，核查解释及作者确认"}
+  }
+}

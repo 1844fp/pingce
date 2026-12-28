@@ -1,0 +1,8 @@
+{
+  "version": "writing-agent-catalog-v2",
+  "extends": "agent_catalog.json",
+  "additional_agents": [
+    {"id":"academic_quality","tasks":["quality-center"],"required_fields":["quality_report","located_comments","comparison_evidence"],"dimensions":["研究问题与设计一致性","论证证据充分性","审阅意见可定位","双顺序比较一致性"]}
+  ],
+  "limits": ["学术审阅模型意见不能替代真人专家；离线样本不证明论文质量"]
+}
